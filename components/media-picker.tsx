@@ -162,7 +162,7 @@ export function MediaPicker({ accept, value, valueType, onSelect, onClear }: Med
 
   // ── Tab trigger className helper ─────────────────────────────────────────
   const tabCls =
-    "rounded-none border-b-2 border-transparent px-4 pb-3 pt-3 text-sm font-medium data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none gap-1.5"
+    "min-w-0 rounded-none border-b-2 border-transparent px-2 pb-3 pt-3 text-xs font-medium data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none gap-1 sm:px-4 sm:text-sm sm:gap-1.5"
 
   return (
     <>
@@ -170,20 +170,44 @@ export function MediaPicker({ accept, value, valueType, onSelect, onClear }: Med
       <div className="flex flex-col gap-2">
         {value ? (
           <div className="group relative w-full overflow-hidden rounded-lg border border-border bg-muted">
-            <div className="aspect-video">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="block aspect-video w-full cursor-pointer"
+              aria-label="Change media"
+            >
               {(valueType ?? detectMediaType(value)) === "video" ? (
                 <video src={value} className="h-full w-full object-cover" muted playsInline />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={value} alt="Media preview" className="h-full w-full object-cover" />
               )}
-            </div>
-            <div className="absolute inset-0 flex items-end justify-end gap-2 bg-gradient-to-t from-black/50 to-transparent p-2 opacity-0 transition-opacity group-hover:opacity-100">
-              <Button size="sm" variant="secondary" type="button" onClick={() => setOpen(true)}>
+            </button>
+            <div className="pointer-events-none absolute inset-0 flex items-end justify-end gap-2 bg-gradient-to-t from-black/50 to-transparent p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+              <Button
+                size="sm"
+                variant="secondary"
+                type="button"
+                className="pointer-events-auto"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setOpen(true)
+                }}
+              >
                 Change
               </Button>
               {onClear && (
-                <Button size="sm" variant="secondary" type="button" onClick={onClear}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  type="button"
+                  className="pointer-events-auto"
+                  aria-label="Clear media"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onClear()
+                  }}
+                >
                   <X className="h-3.5 w-3.5" />
                 </Button>
               )}
@@ -209,7 +233,7 @@ export function MediaPicker({ accept, value, valueType, onSelect, onClear }: Med
           </DialogHeader>
 
           <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
-            <TabsList className="h-auto w-full justify-start gap-0 rounded-none border-b bg-transparent px-6 pb-0">
+            <TabsList className="grid h-auto w-full grid-cols-4 gap-0 rounded-none border-b bg-transparent px-2 pb-0 sm:flex sm:justify-start sm:px-6">
               <TabsTrigger value="upload" className={tabCls}>
                 <Upload className="h-4 w-4" />
                 Upload
