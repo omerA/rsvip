@@ -356,23 +356,23 @@ export function AdminDashboard() {
       {/* Event dashboard tabs */}
       {selectedEventId && config && !loadingData && (
         <Tabs defaultValue="settings" className="flex flex-col gap-6">
-          <div className="flex items-center justify-between">
-            <TabsList>
-              <TabsTrigger value="settings" className="gap-1.5">
-                <Settings className="h-4 w-4" />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <TabsList className="grid h-auto w-full grid-cols-3 sm:inline-flex sm:h-9 sm:w-fit">
+              <TabsTrigger value="settings" className="min-w-0 gap-1 px-1.5 text-xs sm:gap-1.5 sm:px-2 sm:text-sm">
+                <Settings className="hidden h-4 w-4 sm:block" />
                 Event Settings
               </TabsTrigger>
-              <TabsTrigger value="pages" className="gap-1.5">
-                <Layout className="h-4 w-4" />
+              <TabsTrigger value="pages" className="min-w-0 gap-1 px-1.5 text-xs sm:gap-1.5 sm:px-2 sm:text-sm">
+                <Layout className="hidden h-4 w-4 sm:block" />
                 Page Builder
               </TabsTrigger>
-              <TabsTrigger value="responses" className="gap-1.5">
-                <ClipboardList className="h-4 w-4" />
+              <TabsTrigger value="responses" className="min-w-0 gap-1 px-1.5 text-xs sm:gap-1.5 sm:px-2 sm:text-sm">
+                <ClipboardList className="hidden h-4 w-4 sm:block" />
                 Responses
               </TabsTrigger>
             </TabsList>
 
-            <Button onClick={saveConfig} disabled={saving} size="sm" className="gap-1.5">
+            <Button onClick={saveConfig} disabled={saving} size="sm" className="w-full gap-1.5 sm:w-auto">
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : saved ? (
