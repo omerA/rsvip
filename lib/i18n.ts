@@ -8,6 +8,7 @@ export const DRESS_CODES = [
   { id: "smart-casual", translations: { en: "Smart Casual", he: "קז'ואל אלגנטי" } },
   { id: "business-casual", translations: { en: "Business Casual", he: "קז'ואל עסקי" } },
   { id: "festive", translations: { en: "Festive", he: "חגיגי" } },
+  { id: "elegant-comfortable", translations: { en: "Elegant but comfortable", he: "אלגנטי אך נוח" } },
   { id: "cocktail", translations: { en: "Cocktail", he: "קוקטייל" } },
   { id: "semi-formal", translations: { en: "Semi-Formal", he: "חצי פורמלי" } },
   { id: "formal", translations: { en: "Formal", he: "פורמלי" } },
@@ -116,18 +117,18 @@ const uiTranslations: Record<string, Record<string, string>> = {
     // RSVP Flow - Phone step
     rsvpFor: "אישור הגעה ל",
     enterPhonePrompt: "הזינו את מספר הטלפון שלכם להתחלה",
-    sendCode: "שלח קוד",
+    sendCode: "שלחו קוד",
     // RSVP Flow - OTP step
     enterYourCode: "הזינו את הקוד שלכם",
     weSentCode: "שלחנו קוד בן 6 ספרות לטלפון שלכם",
     demoCode: "קוד הדגמה",
-    useDifferentNumber: "השתמש במספר אחר",
-    verify: "אמת",
+    useDifferentNumber: "השתמשו במספר אחר",
+    verify: "אמתו",
     // RSVP Flow - Questions step
     optional: "(אופציונלי)",
-    back: "חזור",
+    back: "חזרו",
     next: "הבא",
-    submit: "שלח",
+    submit: "שלחו",
     // RSVP Flow - Complete step
     thankYou: "תודה רבה",
     responseRecorded: "תגובתכם נרשמה. מצפים לראותכם באירוע.",
@@ -138,9 +139,9 @@ const uiTranslations: Record<string, Record<string, string>> = {
     appleCalendar: "יומן Apple (.ics)",
     backToEvent: "חזרה לאירוע",
     // Video Hero
-    youAreInvited: "את/ה מוזמן/ת",
+    youAreInvited: "אתם מוזמנים",
     rsvpNow: "אשרו הגעה",
-    scrollForDetails: "גלול לפרטים",
+    scrollForDetails: "גללו לפרטים",
     days: "ימים",
     hours: "שעות",
     min: "דק'",
@@ -169,7 +170,7 @@ const uiTranslations: Record<string, Record<string, string>> = {
     ageChildren: "3 - 17",
     ageBabies: "0 - 2",
     noAdditionalGuests: "אין אורחים נוספים",
-    additionalGuest: "אורח/ת נוסף/ת",
+    additionalGuest: "אורח נוסף",
     additionalGuests: "אורחים נוספים",
     guests: "אורחים",
     // Language switcher
