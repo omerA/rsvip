@@ -6,7 +6,7 @@ import { googleCalendarUrl, outlookCalendarUrl, generateICSContent } from "@/lib
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
 import { QuestionRenderer } from "@/components/question-renderers"
 import type { GuestCountValue } from "@/components/question-renderers"
-import type { EventPage } from "@/lib/store"
+import { BACKGROUND_GALLERY, type EventPage } from "@/lib/store"
 import { getBackgroundStyle } from "@/lib/backgrounds"
 import { useLanguage } from "@/components/language-provider"
 import { LanguageSwitcher } from "@/components/language-provider"
@@ -191,13 +191,31 @@ export function RsvpFlow({
     ? getTranslation(pages[currentPage].subtitle!, pages[currentPage].subtitleTranslations, language)
     : undefined
 
+  const currentPageConfig = pages[currentPage]
+  const photoBackground =
+    step === "questions" &&
+    !!currentPageConfig &&
+    (!!currentPageConfig.backgroundImageUrl ||
+      BACKGROUND_GALLERY.find((bg) => bg.id === currentPageConfig.backgroundId)?.type === "image")
+  const photoTextShadow = photoBackground ? "[text-shadow:0_2px_12px_rgba(0,0,0,0.75),0_1px_3px_rgba(0,0,0,0.9)]" : ""
+
   return (
     <div
       className="flex h-dvh w-full flex-col items-center justify-center overflow-hidden transition-all duration-700"
       style={getStepBackground()}
     >
-      {/* Dark overlay for readability */}
-      <div className="absolute inset-0 bg-black/30" />
+      {/* Dark overlay for readability. Photo backgrounds get a soft radial vignette behind the heading. */}
+      {photoBackground ? (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 35%, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.28) 55%, rgba(0,0,0,0.18) 100%)",
+          }}
+        />
+      ) : (
+        <div className="absolute inset-0 bg-black/30" />
+      )}
 
       {/* Language Switcher (top right) */}
       <div className="absolute top-6 right-6 z-20">
@@ -313,10 +331,16 @@ export function RsvpFlow({
           {step === "questions" && pages[currentPage] && (
             <>
               <div className="flex flex-col items-center gap-2 text-center">
-                <h2 className={`text-3xl font-bold text-white sm:text-4xl text-balance ${fontClass}`}>
+                <h2
+                  className={`text-3xl font-bold text-white sm:text-4xl text-balance ${fontClass} ${photoTextShadow}`}
+                >
                   {currentPageTitle}
                 </h2>
-                {currentPageSubtitle && <p className="text-base text-white/60">{currentPageSubtitle}</p>}
+                {currentPageSubtitle && (
+                  <p className={`text-base ${photoBackground ? "text-white/90" : "text-white/60"} ${photoTextShadow}`}>
+                    {currentPageSubtitle}
+                  </p>
+                )}
               </div>
 
               <div className="flex w-full flex-col items-center gap-6">
@@ -324,9 +348,15 @@ export function RsvpFlow({
                   const questionLabel = getTranslation(q.label, q.labelTranslations, language)
                   return (
                     <div key={q.id} className="flex w-full flex-col items-center gap-3">
-                      <p className="text-lg text-white/80 text-center">
+                      <p
+                        className={`text-lg text-center ${photoBackground ? "text-white/95" : "text-white/80"} ${photoTextShadow}`}
+                      >
                         {questionLabel}
-                        {!q.required && <span className="ml-2 text-sm text-white/40">{t(language, "optional")}</span>}
+                        {!q.required && (
+                          <span className={`ml-2 text-sm ${photoBackground ? "text-white/75" : "text-white/40"}`}>
+                            {t(language, "optional")}
+                          </span>
+                        )}
                       </p>
                       <QuestionRenderer
                         question={q}
