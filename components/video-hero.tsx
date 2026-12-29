@@ -102,7 +102,7 @@ export function VideoHero({
         <p className="text-sm tracking-[0.3em] font-medium text-white/70 uppercase">{t(language, "youAreInvited")}</p>
 
         <h1
-          className={`text-5xl leading-tight font-bold tracking-tight text-white sm:text-7xl sm:leading-tight text-balance ${fontClass}`}
+          className={`text-5xl leading-tight font-bold tracking-tight text-white sm:text-7xl sm:leading-tight text-balance [text-shadow:0_2px_12px_rgba(0,0,0,0.55),0_1px_3px_rgba(0,0,0,0.7)] ${fontClass}`}
         >
           {displayName}
         </h1>
