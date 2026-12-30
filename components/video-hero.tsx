@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react"
 
 import type { HeroMediaType } from "@/lib/store"
 import { formatEventDate, getCountdown } from "@/lib/date-utils"
-import { useLanguage } from "@/components/language-provider"
+import { useLanguage, useEventHref } from "@/components/language-provider"
 import { LanguageSwitcher } from "@/components/language-provider"
 import { t, getTranslation } from "@/lib/i18n"
 
@@ -44,6 +44,7 @@ export function VideoHero({
   const [loaded, setLoaded] = useState(mediaType !== "video")
   const [countdown, setCountdown] = useState<ReturnType<typeof getCountdown>>(null)
   const { language } = useLanguage()
+  const rsvpHref = useEventHref(eventId, true)
 
   useEffect(() => {
     if (mediaType !== "video") return
@@ -137,7 +138,7 @@ export function VideoHero({
         <p className="max-w-md text-base leading-relaxed text-white/65 text-pretty">{displayDescription}</p>
 
         <Link
-          href={`/event/${eventId}/rsvp`}
+          href={rsvpHref}
           className="mt-4 inline-flex items-center justify-center rounded-full bg-white px-10 py-4 text-lg font-semibold text-black transition-all hover:bg-white/90 hover:scale-105 active:scale-95"
         >
           {t(language, "rsvpNow")}
