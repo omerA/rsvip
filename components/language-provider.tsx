@@ -9,6 +9,7 @@ interface LanguageContextValue {
   language: string
   setLanguage: (lang: string) => void
   supportedLanguages: string[]
+  hebrewRoute?: string
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -27,14 +28,27 @@ interface LanguageProviderProps {
   children: ReactNode
   defaultLanguage: string
   supportedLanguages: string[]
+  /** Initial language of the dedicated /he route; omitted on existing event routes. */
+  hebrewRoute?: string
 }
 
-export function LanguageProvider({ children, defaultLanguage, supportedLanguages }: LanguageProviderProps) {
+export function LanguageProvider({
+  children,
+  defaultLanguage,
+  supportedLanguages,
+  hebrewRoute,
+}: LanguageProviderProps) {
   const [language, setLanguageState] = useState(defaultLanguage)
 
   function setLanguage(lang: string) {
     if (supportedLanguages.includes(lang)) {
       setLanguageState(lang)
+      if (hebrewRoute) {
+        const url = new URL(window.location.href)
+        if (lang === hebrewRoute) url.searchParams.delete("lang")
+        else url.searchParams.set("lang", lang)
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash)
+      }
     }
   }
 
@@ -50,10 +64,24 @@ export function LanguageProvider({ children, defaultLanguage, supportedLanguages
   }, [language])
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, supportedLanguages }}>
-      {children}
+    <LanguageContext.Provider value={{ language, setLanguage, supportedLanguages, hebrewRoute }}>
+      {hebrewRoute ? (
+        <div lang={language} dir={isRtl(language) ? "rtl" : "ltr"}>
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </LanguageContext.Provider>
   )
+}
+
+/** Keep the dedicated Hebrew share route across landing and RSVP navigation. */
+export function useEventHref(eventId: string, rsvp = false) {
+  const { language, hebrewRoute } = useLanguage()
+  if (!hebrewRoute) return "/event/" + eventId + (rsvp ? "/rsvp" : "")
+  const path = rsvp ? "/he/rsvp" : "/he"
+  return language === hebrewRoute ? path : path + "?lang=" + encodeURIComponent(language)
 }
 
 // ---- Language Switcher ----

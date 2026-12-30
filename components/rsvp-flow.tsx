@@ -8,7 +8,7 @@ import { QuestionRenderer } from "@/components/question-renderers"
 import type { GuestCountValue } from "@/components/question-renderers"
 import { BACKGROUND_GALLERY, type EventPage } from "@/lib/store"
 import { getBackgroundStyle } from "@/lib/backgrounds"
-import { useLanguage } from "@/components/language-provider"
+import { useLanguage, useEventHref } from "@/components/language-provider"
 import { LanguageSwitcher } from "@/components/language-provider"
 import { t, getTranslation } from "@/lib/i18n"
 import { PhoneInput } from "@/components/phone-input"
@@ -50,6 +50,7 @@ export function RsvpFlow({
   const [isUpdate, setIsUpdate] = useState(false)
 
   const { language } = useLanguage()
+  const eventHref = useEventHref(eventId)
   const totalPages = pages.length
 
   const handleSendCode = useCallback(async () => {
@@ -452,7 +453,7 @@ export function RsvpFlow({
               )}
 
               <a
-                href={`/event/${eventId}`}
+                href={eventHref}
                 className="mt-2 inline-flex items-center justify-center rounded-2xl border-2 border-white/20 bg-white/10 px-8 py-4 text-lg font-medium text-white backdrop-blur-sm transition-all hover:bg-white/20"
               >
                 {t(language, "backToEvent")}
