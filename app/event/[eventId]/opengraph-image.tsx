@@ -1,15 +1,42 @@
 import { ImageResponse } from "next/og"
+import sharp from "sharp"
 import { getEventConfig } from "@/lib/store"
 import { formatEventDate } from "@/lib/date-utils"
 
+export const runtime = "nodejs"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ eventId: string }>
-}) {
+async function getOrientedHeroImage(url: string): Promise<string | null> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) })
+    if (!response.ok) throw new Error(`Hero image request failed with status ${response.status}`)
+    const input = Buffer.from(await response.arrayBuffer())
+
+    // The preview renderer ignores EXIF orientation, so bake it into the pixels first.
+    const { data, info } = await sharp(input).rotate().toBuffer({ resolveWithObject: true })
+
+    const cropWidth = Math.min(info.width, Math.round((info.height * size.width) / size.height))
+    const cropHeight = Math.min(info.height, Math.round((info.width * size.height) / size.width))
+    const left = Math.round((info.width - cropWidth) / 2)
+    // Faces in portrait photos usually sit above the center.
+    const top = Math.round((info.height - cropHeight) * (info.height > info.width ? 0.25 : 0.5))
+
+    const jpeg = await sharp(data)
+      .extract({ left, top, width: cropWidth, height: cropHeight })
+      .resize(size.width, size.height, { fit: "cover" })
+      .flatten({ background: "#1a1a2e" })
+      .jpeg({ quality: 85 })
+      .toBuffer()
+
+    return `data:image/jpeg;base64,${jpeg.toString("base64")}`
+  } catch (error) {
+    console.error("[opengraph-image] Unable to load hero image:", error)
+    return null
+  }
+}
+
+export default async function Image({ params }: { params: Promise<{ eventId: string }> }) {
   const { eventId } = await params
   const config = await getEventConfig(eventId)
 
@@ -34,7 +61,10 @@ export default async function Image({
     )
   }
 
-  const hasHeroImage = config.heroMediaType === "image" && config.heroMediaUrl
+  // Video heroes keep the gradient background used previously.
+  const heroImage =
+    config.heroMediaType === "image" && config.heroMediaUrl ? await getOrientedHeroImage(config.heroMediaUrl) : null
+  const hasHeroImage = !!heroImage
   const formattedDate = formatEventDate(config.date)
 
   return new ImageResponse(
@@ -50,9 +80,8 @@ export default async function Image({
       }}
     >
       {hasHeroImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={config.heroMediaUrl}
+          src={heroImage ?? ""}
           alt=""
           style={{
             position: "absolute",
