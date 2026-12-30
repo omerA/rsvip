@@ -29,6 +29,7 @@ export default async function RsvpPage({ params }: { params: Promise<{ eventId: 
         eventName={config.name}
         eventNameTranslations={config.nameTranslations}
         eventDate={config.date}
+        timezone={config.timezone}
         eventLocation={config.location}
         eventDescription={config.description}
       />

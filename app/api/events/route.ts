@@ -8,6 +8,7 @@ export async function GET() {
       id: e.id,
       name: e.name,
       date: e.date,
+      timezone: e.timezone,
       location: e.location,
       createdAt: e.createdAt,
     })),

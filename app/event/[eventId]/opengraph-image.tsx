@@ -65,7 +65,7 @@ export default async function Image({ params }: { params: Promise<{ eventId: str
   const heroImage =
     config.heroMediaType === "image" && config.heroMediaUrl ? await getOrientedHeroImage(config.heroMediaUrl) : null
   const hasHeroImage = !!heroImage
-  const formattedDate = formatEventDate(config.date)
+  const formattedDate = formatEventDate(config.date, "en", config.timezone)
 
   return new ImageResponse(
     <div
