@@ -10,6 +10,7 @@ interface EventDetailsProps {
   eventId: string
   eventName: string
   eventDate: string
+  timezone?: string
   eventLocation: string
   eventLocationTranslations?: Record<string, string>
   eventDescription: string
@@ -21,6 +22,7 @@ interface EventDetailsProps {
 export function EventDetails({
   eventId,
   eventDate,
+  timezone,
   eventLocation,
   eventLocationTranslations,
   eventDescription,
@@ -48,7 +50,7 @@ export function EventDetails({
           <DetailCard
             icon={<CalendarDays className="h-6 w-6" />}
             title={t(language, "date")}
-            value={formatEventDate(eventDate, language)}
+            value={formatEventDate(eventDate, language, timezone)}
           />
           {/* Venue card with map links */}
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-8 backdrop-blur-sm">
@@ -69,7 +71,7 @@ export function EventDetails({
           <DetailCard
             icon={<Clock className="h-6 w-6" />}
             title={t(language, "time")}
-            value={formatEventTime(eventDate, language)}
+            value={formatEventTime(eventDate, language, timezone)}
           />
           {dressCode && dressCode !== "none" && (
             <DetailCard

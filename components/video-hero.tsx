@@ -15,6 +15,7 @@ interface VideoHeroProps {
   eventName: string
   eventNameTranslations?: Record<string, string>
   eventDate: string
+  timezone?: string
   eventLocation: string
   eventLocationTranslations?: Record<string, string>
   eventDescription: string
@@ -29,6 +30,7 @@ export function VideoHero({
   eventName,
   eventNameTranslations,
   eventDate,
+  timezone,
   eventLocation,
   eventLocationTranslations,
   eventDescription,
@@ -53,7 +55,7 @@ export function VideoHero({
 
   // Countdown runs client-side only to avoid hydration mismatch
   useEffect(() => {
-    const update = () => setCountdown(getCountdown(eventDate))
+    const update = () => setCountdown(getCountdown(eventDate, timezone))
     // Defer initial update to avoid calling setState synchronously in effect body
     const initTimer = setTimeout(update, 0)
     const interval = setInterval(update, 1_000)
@@ -61,7 +63,7 @@ export function VideoHero({
       clearTimeout(initTimer)
       clearInterval(interval)
     }
-  }, [eventDate])
+  }, [eventDate, timezone])
 
   const displayName = getTranslation(eventName, eventNameTranslations, language)
   const displayLocation = getTranslation(eventLocation, eventLocationTranslations, language)
@@ -109,7 +111,7 @@ export function VideoHero({
         </h1>
 
         <div className="flex flex-col items-center gap-1 text-lg text-white/80">
-          <span>{formatEventDate(eventDate, language)}</span>
+          <span>{formatEventDate(eventDate, language, timezone)}</span>
           <span className="text-white/50">|</span>
           <span>{displayLocation}</span>
         </div>

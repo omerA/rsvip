@@ -53,6 +53,7 @@ interface EventSummary {
   name: string
   date: string
   location: string
+  timezone?: string
   createdAt: string
 }
 
@@ -294,7 +295,7 @@ export function AdminDashboard() {
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1 truncate">
                     <Calendar className="h-3 w-3 shrink-0" />
-                    {formatEventDateShort(event.date)}
+                    {formatEventDateShort(event.date, event.timezone)}
                   </span>
                 </div>
                 {/* Delete button on hover */}

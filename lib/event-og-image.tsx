@@ -111,7 +111,7 @@ export async function renderEventOgImage(config: EventConfig | null, lang = "en"
     config.heroMediaType === "image" && config.heroMediaUrl ? await getOrientedHeroImage(config.heroMediaUrl) : null
   const hasHeroImage = !!heroImage
   const hebrew = lang === "he"
-  const formattedDate = formatEventDate(config.date, lang)
+  const formattedDate = formatEventDate(config.date, lang, config.timezone)
   const name = hebrew ? getTranslation(config.name, config.nameTranslations, "he") : config.name
   const location = hebrew ? getTranslation(config.location, config.locationTranslations, "he") : config.location
   const fonts = hebrew

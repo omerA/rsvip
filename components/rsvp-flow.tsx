@@ -22,6 +22,7 @@ interface RsvpFlowProps {
   eventName: string
   eventNameTranslations?: Record<string, string>
   eventDate: string
+  timezone?: string
   eventLocation: string
   eventDescription: string
 }
@@ -35,6 +36,7 @@ export function RsvpFlow({
   eventName,
   eventNameTranslations,
   eventDate,
+  timezone,
   eventLocation,
   eventDescription,
 }: RsvpFlowProps) {
@@ -401,6 +403,7 @@ export function RsvpFlow({
                       href={googleCalendarUrl({
                         title: eventName,
                         date: eventDate,
+                        timezone,
                         location: eventLocation,
                         description: eventDescription,
                       })}
@@ -415,6 +418,7 @@ export function RsvpFlow({
                       href={outlookCalendarUrl({
                         title: eventName,
                         date: eventDate,
+                        timezone,
                         location: eventLocation,
                         description: eventDescription,
                       })}
@@ -431,6 +435,7 @@ export function RsvpFlow({
                         const ics = generateICSContent({
                           title: eventName,
                           date: eventDate,
+                          timezone,
                           location: eventLocation,
                           description: eventDescription,
                         })

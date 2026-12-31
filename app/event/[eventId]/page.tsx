@@ -38,6 +38,7 @@ export default async function EventPage({ params }: { params: Promise<{ eventId:
         eventName={config.name}
         eventNameTranslations={config.nameTranslations}
         eventDate={config.date}
+        timezone={config.timezone}
         eventLocation={config.location}
         eventLocationTranslations={config.locationTranslations}
         eventDescription={config.description}
@@ -50,6 +51,7 @@ export default async function EventPage({ params }: { params: Promise<{ eventId:
         eventId={config.id}
         eventName={config.name}
         eventDate={config.date}
+        timezone={config.timezone}
         eventLocation={config.location}
         eventLocationTranslations={config.locationTranslations}
         eventDescription={config.description}
