@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createSession, hasGuestResponded, getEventConfig } from "@/lib/store"
 import { verifyOTP } from "@/lib/otp"
+import { recordVerification } from "@/lib/rsvp-progress"
 
 export async function POST(request: Request) {
   try {
@@ -23,6 +24,18 @@ export async function POST(request: Request) {
 
     const sessionId = createSession(eventId, digits)
     const alreadyResponded = await hasGuestResponded(eventId, digits)
+
+    if (!alreadyResponded) {
+      try {
+        await recordVerification(eventId, digits)
+      } catch (error) {
+        // Tracking must never prevent a guest from continuing their RSVP.
+        console.error(
+          "[verify-code] Unable to record RSVP progress:",
+          error instanceof Error ? error.name : "Unknown error"
+        )
+      }
+    }
 
     return NextResponse.json({
       success: true,

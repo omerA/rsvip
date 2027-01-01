@@ -488,6 +488,11 @@ export async function renameEvent(
       data: { eventId: newSlug },
     })
 
+    await tx.rsvpProgress.updateMany({
+      where: { eventId: currentEventId },
+      data: { eventId: newSlug },
+    })
+
     // 3. Delete old pages and questions (freeing their IDs)
     await tx.question.deleteMany({ where: { page: { eventId: currentEventId } } })
     await tx.eventPage.deleteMany({ where: { eventId: currentEventId } })
