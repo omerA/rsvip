@@ -26,6 +26,7 @@ model Event {
   createdAt               DateTime    @default(now())
   pages                   EventPage[]
   guests                  Guest[]
+  rsvpProgress            RsvpProgress[]
 }
 
 model EventPage {
@@ -80,4 +81,18 @@ model MediaFile {
   type       String
   mimeType   String
   uploadedAt DateTime @default(now())
+}
+
+model RsvpProgress {
+  id            String    @id @default(cuid())
+  eventId       String
+  event         Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  phone         String
+  startedAt     DateTime?
+  verifiedAt    DateTime?
+  lastStep      Int?
+  lastPageTitle String?
+  lastActiveAt  DateTime?
+
+  @@unique([eventId, phone])
 }

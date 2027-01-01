@@ -39,6 +39,7 @@ import {
   Link,
 } from "lucide-react"
 import { MediaPicker } from "@/components/media-picker"
+import { AdminAnalytics } from "@/components/admin-analytics"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar as CalendarWidget } from "@/components/ui/calendar"
 import type { Guest, EventPage, EventConfig, QuestionType } from "@/lib/store"
@@ -398,8 +399,14 @@ export function AdminDashboard() {
             <PageBuilderTab config={config} setConfig={setConfig} />
           </TabsContent>
 
-          <TabsContent value="responses">
-            <ResponsesTab guests={guests} pages={config.pages} onRefresh={() => fetchEventData(selectedEventId!)} />
+          <TabsContent value="responses" className="min-w-0">
+            <ResponsesTab
+              guests={guests}
+              pages={config.pages}
+              eventId={config.id}
+              timezone={config.timezone}
+              onRefresh={() => fetchEventData(selectedEventId!)}
+            />
           </TabsContent>
         </Tabs>
       )}
@@ -1461,7 +1468,19 @@ function OptionsEditor({ options, onChange }: { options: string[]; onChange: (op
 }
 
 // ---- Responses Tab ----
-function ResponsesTab({ guests, pages, onRefresh }: { guests: Guest[]; pages: EventPage[]; onRefresh: () => void }) {
+function ResponsesTab({
+  guests,
+  pages,
+  eventId,
+  timezone,
+  onRefresh,
+}: {
+  guests: Guest[]
+  pages: EventPage[]
+  eventId: string
+  timezone?: string
+  onRefresh: () => void
+}) {
   const [refreshing, setRefreshing] = useState(false)
 
   async function handleRefresh() {
@@ -1470,44 +1489,14 @@ function ResponsesTab({ guests, pages, onRefresh }: { guests: Guest[]; pages: Ev
     setRefreshing(false)
   }
 
-  // Find the yes-no or attendance question
   const allQuestions = pages.flatMap((p) => p.questions)
-  const attendanceQuestion = allQuestions.find((q) => q.type === "yes-no" || q.id === "q-attendance")
-  const attQid = attendanceQuestion?.id
-
-  const attendingCount = attQid
-    ? guests.filter((g) => g.responses[attQid] === true || g.responses[attQid] === "Yes").length
-    : 0
-  const declinedCount = attQid
-    ? guests.filter((g) => g.responses[attQid] === false || g.responses[attQid] === "No").length
-    : 0
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        <Card className="border-0 shadow-sm">
-          <CardContent className="flex flex-col gap-1 py-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Total</p>
-            <p className="text-2xl font-bold text-foreground">{guests.length}</p>
-          </CardContent>
-        </Card>
-        <Card className="border-0 shadow-sm">
-          <CardContent className="flex flex-col gap-1 py-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Attending</p>
-            <p className="text-2xl font-bold text-primary">{attendingCount}</p>
-          </CardContent>
-        </Card>
-        <Card className="border-0 shadow-sm">
-          <CardContent className="flex flex-col gap-1 py-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Declined</p>
-            <p className="text-2xl font-bold text-destructive">{declinedCount}</p>
-          </CardContent>
-        </Card>
-      </div>
+    <div className="flex min-w-0 flex-col gap-6">
+      <AdminAnalytics eventId={eventId} guests={guests} pages={pages} timezone={timezone} />
 
       {/* Table */}
-      <Card className="border-0 shadow-sm">
+      <Card className="min-w-0 border-0 shadow-sm">
         <CardHeader className="flex flex-row items-center justify-between">
           <div className="flex flex-col gap-1">
             <CardTitle className="flex items-center gap-2 text-lg text-foreground">

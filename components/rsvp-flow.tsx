@@ -158,7 +158,21 @@ export function RsvpFlow({
 
   function handleNext() {
     if (currentPage < totalPages - 1) {
+      const nextPage = pages[currentPage + 1]
       setCurrentPage((p) => p + 1)
+      if (nextPage && sessionToken && !isUpdate) {
+        void fetch("/api/rsvp-progress", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${sessionToken}`,
+          },
+          body: JSON.stringify({ pageId: nextPage.id }),
+          keepalive: true,
+        }).catch(() => {
+          // Progress tracking is optional; navigation continues if it fails.
+        })
+      }
     } else {
       handleSubmit()
     }
