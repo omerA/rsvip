@@ -17,7 +17,7 @@ function answers(guest: Guest): Record<string, unknown> {
   return guest.responses && typeof guest.responses === "object" ? guest.responses : {}
 }
 
-function attendanceStatus(value: unknown): "attending" | "declined" | "maybe" | "unknown" {
+export function attendanceStatus(value: unknown): "attending" | "declined" | "maybe" | "unknown" {
   if (value === true) return "attending"
   if (value === false) return "declined"
   if (typeof value !== "string") return "unknown"
@@ -58,8 +58,7 @@ function selectedValues(value: unknown, q: Question): string[] {
   return selected
 }
 
-export function analyzeRsvps(guests: Guest[], pages: EventPage[]) {
-  const questions = pages.flatMap((page) => page.questions)
+export function getAttendanceQuestion(questions: Question[]) {
   const choiceQuestions = questions.filter((q) => ["yes-no", "single-choice", "multi-choice"].includes(q.type))
   const attendanceQuestion =
     questions.find((q) => q.id === "q-attendance") ??
@@ -73,6 +72,14 @@ export function analyzeRsvps(guests: Guest[], pages: EventPage[]) {
         (q.options ?? []).some((o) => attendanceStatus(o) === "attending")
     ) ??
     questions.find((q) => q.type === "yes-no")
+
+  return attendanceQuestion
+}
+
+export function analyzeRsvps(guests: Guest[], pages: EventPage[]) {
+  const questions = pages.flatMap((page) => page.questions)
+  const choiceQuestions = questions.filter((q) => ["yes-no", "single-choice", "multi-choice"].includes(q.type))
+  const attendanceQuestion = getAttendanceQuestion(questions)
 
   const countQuestions = questions.filter((q) => q.type === "guest-count")
   const attending: Guest[] = []

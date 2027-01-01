@@ -37,6 +37,7 @@ import {
   ExternalLink,
   Copy,
   Link,
+  Download,
 } from "lucide-react"
 import { MediaPicker } from "@/components/media-picker"
 import { AdminAnalytics } from "@/components/admin-analytics"
@@ -1493,6 +1494,15 @@ function ResponsesTab({
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold text-foreground">RSVP Overview</h2>
+        <Button asChild size="sm">
+          <a href={"/api/admin/export-rsvps?eventId=" + encodeURIComponent(eventId)} download>
+            <Download className="h-4 w-4" />
+            Export CSV
+          </a>
+        </Button>
+      </div>
       <AdminAnalytics eventId={eventId} guests={guests} pages={pages} timezone={timezone} />
 
       {/* Table */}
